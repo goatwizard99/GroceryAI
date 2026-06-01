@@ -12,3 +12,4 @@ Learn of: [Udemy](https://www.udemy.com/course/ai-in-c-sharp-using-the-microsoft
 ## My other Microsoft Agent Framework Resources
 - [YouTube Channel](https://www.youtube.com/@rwj_dk) with various educational videos
 - [Agent Framework Toolkit](https://github.com/rwjdk/AgentFrameworkToolkit); my series of NuGet Packages that make Agent Framework even easier to work with.
+"# GroceryAI" 
