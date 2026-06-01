@@ -5,7 +5,14 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <UserSecretsId>8d3cec09-996a-4e1c-8632-2b3396b42341</UserSecretsId>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ChromeForTesting" Version="149.0.7827.22045" />
+    <PackageReference Include="ModelContextProtocol" Version="1.3.0" />
+    <PackageReference Include="OllamaSharp" Version="5.4.25" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\samples\Samples.csproj" />

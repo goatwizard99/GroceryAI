@@ -1,6 +1,8 @@
 ﻿using Azure.AI.OpenAI;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
+using Microsoft.Extensions.Configuration;
+using OpenAI;
 using OpenAI.Chat;
 using Samples.SampleUtilities;
 using System.ClientModel;
@@ -13,8 +15,18 @@ public static class CreatingTools
     public static async Task RunSample()
     {
         //Create Raw Connection
-        (string endpoint, string apiKey) = SecretManager.GetAzureOpenAIApiKeyBasedCredentials();
-        AzureOpenAIClient client = new AzureOpenAIClient(new Uri(endpoint), new ApiKeyCredential(apiKey));
+        string apiKey = SecretManager.GetOpenAIApiKey();
+        // AzureOpenAIClient client = new AzureOpenAIClient(new Uri(endpoint), new ApiKeyCredential(apiKey));
+
+        //IConfigurationRoot config = new ConfigurationBuilder()
+        //.AddUserSecrets<Program>()
+        //.Build();
+
+        Console.WriteLine("Hello, World!");
+
+        OpenAIClient client = new(apiKey);
+
+
 
         PersonTools personTools = new PersonTools();
 

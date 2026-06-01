@@ -18,28 +18,30 @@ public static class Chatloop
         //Create Agent
         ChatClientAgent agent = client.GetChatClient("gpt-4.1-nano").AsAIAgent();
 
-        AgentSession session = await agent.CreateSessionAsync();
+       // AgentSession session = await agent.CreateSessionAsync();
+
+      //  AgentThread thread = agent.CreateThread();
 
         while (true)
         {
             Console.Write("> ");
-            string input = Console.ReadLine() ?? "";
-            List<AgentResponseUpdate> updates = [];
-            await foreach (AgentResponseUpdate update in agent.RunStreamingAsync(input, session))
-            {
-                updates.Add(update);
-                Console.Write(update);
-            }
+            //string input = Console.ReadLine() ?? "";
+            //List<AgentResponseUpdate> updates = [];
+            //await foreach (AgentResponseUpdate update in agent.RunStreamingAsync(input, session))
+            //{
+            //    updates.Add(update);
+            //    Console.Write(update);
+            //}
 
-            AgentResponse response = updates.ToAgentResponse();
-            if (response.Usage != null)
-            {
-                Console.WriteLine();
-                Output.Gray($"Tokens - In: {response.Usage.InputTokenCount} - Out: {response.Usage.OutputTokenCount}");
-            }
+            //AgentResponse response = updates.ToAgentResponse();
+            //if (response.Usage != null)
+            //{
+            //    Console.WriteLine();
+            //    Output.Gray($"Tokens - In: {response.Usage.InputTokenCount} - Out: {response.Usage.OutputTokenCount}");
+            //}
 
-            InMemoryChatHistoryProvider? historyProvider = agent.GetService<InMemoryChatHistoryProvider>();
-            IList<ChatMessage> messagesForSession = historyProvider?.GetMessages(session) ?? [];
+            //InMemoryChatHistoryProvider? historyProvider = agent.GetService<InMemoryChatHistoryProvider>();
+            //IList<ChatMessage> messagesForSession = historyProvider?.GetMessages(session) ?? [];
 
             Output.Separator();
         }

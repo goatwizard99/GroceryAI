@@ -1,11 +1,12 @@
 ﻿using Azure.AI.OpenAI;
 using Microsoft.Agents.AI;
+using Microsoft.Extensions.AI;
+using OpenAI;
 using OpenAI.Chat;
+using OpenAI.Responses;
 using Samples.SampleUtilities;
 using System.ClientModel;
 using System.Text;
-using Microsoft.Extensions.AI;
-using OpenAI.Responses;
 
 namespace Samples.Section05;
 
@@ -14,8 +15,8 @@ public static class WebSearch
     public static async Task RunSample()
     {
         //Create Raw Connection
-        (string endpoint, string apiKey) = SecretManager.GetAzureOpenAIApiKeyBasedCredentials();
-        AzureOpenAIClient client = new AzureOpenAIClient(new Uri(endpoint), new ApiKeyCredential(apiKey));
+        string apiKey = SecretManager.GetOpenAIApiKey();
+        OpenAIClient client = new OpenAIClient(apiKey); //Note: This only work with OpenAI and not Azure OpenAI yet
 
         //Create Agent
 #pragma warning disable OPENAI001
@@ -23,7 +24,7 @@ public static class WebSearch
             .GetResponsesClient()
 #pragma warning restore OPENAI001
             .AsAIAgent(
-                model: "gpt-4.1-nano",
+                model: "gpt-4o-mini",
                 tools:
                 [
                     AIFunctionFactory.Create(GetDateTimeUtc),

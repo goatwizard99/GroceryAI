@@ -22,6 +22,9 @@ public class SecretManager
     public static string GetOpenAIApiKey()
     {
         IConfigurationRoot configuration = GetConfiguration();
+        //IConfigurationRoot configuration = new ConfigurationBuilder().Build();
+        
+
         string apiKey = configuration["OpenAIApiKey"] ?? ThrowMissingSecretException("OpenAIApiKey");
         return apiKey;
     }

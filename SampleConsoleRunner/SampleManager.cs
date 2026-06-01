@@ -61,6 +61,9 @@ public static class SampleManager
             case Sample.CreatingTools:
                 await CreatingTools.RunSample();
                 break;
+            case Sample.OllamaMCP:
+                await OllamaMCP.RunSample();
+                break;
             case Sample.ConsumingMcp:
                 await ConsumingMcpTools.RunSample();
                 break;
@@ -90,6 +93,9 @@ public static class SampleManager
                 break;
             case Sample.IngestDataIntoVectorStore:
                 await IngestDataIntoVectorStore.RunSample();
+                break;
+            case Sample.GroceryVectors:
+                await GroceryVectors.RunSample();
                 break;
             case Sample.SearchAndUseVectorStore:
                 await SearchAndUseVectorStore.RunSample();
@@ -142,6 +148,9 @@ public enum Sample
     [SampleDetails("Tool Calling Middleware", SampleSection.Section5)]
     ToolCallingMiddleware = 505,
 
+    [SampleDetails("Tool Calling Ollama Local", SampleSection.Section5)]
+    OllamaMCP = 506,
+
     [SampleDetails("Structured Output", SampleSection.Section6)]
     StructuredOutput = 600,
     
@@ -156,6 +165,9 @@ public enum Sample
 
     [SampleDetails("Ingest Data into Vector Store", SampleSection.Section8)]
     IngestDataIntoVectorStore = 801,
+
+    [SampleDetails("Ingest Grocery Data Vector Store", SampleSection.Section8)]
+    GroceryVectors = 804,
 
     [SampleDetails("Search and Use Vector Store", SampleSection.Section8)]
     SearchAndUseVectorStore = 802,

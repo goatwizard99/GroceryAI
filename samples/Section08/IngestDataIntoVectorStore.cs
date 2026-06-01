@@ -1,11 +1,12 @@
 ﻿// ReSharper disable ClassNeverInstantiated.Local
 
-using System.ClientModel;
 using Azure.AI.OpenAI;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.VectorData;
 using Microsoft.SemanticKernel.Connectors.SqliteVec;
+using OpenAI;
 using Samples.SampleUtilities;
+using System.ClientModel;
 
 namespace Samples.Section08;
 
@@ -29,8 +30,8 @@ public static class IngestDataIntoVectorStore
         ];
 
         //Create Raw Connection
-        (string endpoint, string apiKey) = SecretManager.GetAzureOpenAIApiKeyBasedCredentials();
-        AzureOpenAIClient client = new AzureOpenAIClient(new Uri(endpoint), new ApiKeyCredential(apiKey));
+        string apiKey = SecretManager.GetOpenAIApiKey();
+        OpenAIClient client = new OpenAIClient(apiKey); //Note: This only work with OpenAI and not Azure OpenAI yetrrrrr
 
         IEmbeddingGenerator<string, Embedding<float>> embeddingGenerator = client
             .GetEmbeddingClient("text-embedding-3-small")
@@ -83,7 +84,7 @@ public static class IngestDataIntoVectorStore
                 Console.Write($"\rEmbedding Data: {counter}/{knowledgeBase.Count}");
                 await vectorStoreCollection.UpsertAsync(new KnowledgeBaseVectorRecord
                 {
-                    Id = Guid.NewGuid(),
+                    Id = Guid.NewGuid(), //make this a permanent id noy a random guid for reuse
                     Question = entry.Question,
                     Answer = entry.Answer,
                 });
