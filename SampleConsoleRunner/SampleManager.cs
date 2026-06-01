@@ -97,6 +97,9 @@ public static class SampleManager
             case Sample.GroceryVectors:
                 await GroceryVectors.RunSample();
                 break;
+            case Sample.HeinensShoppingMemory:
+                await HeinensShoppingMemory.RunSample();
+                break;
             case Sample.SearchAndUseVectorStore:
                 await SearchAndUseVectorStore.RunSample();
                 break;
@@ -168,6 +171,9 @@ public enum Sample
 
     [SampleDetails("Ingest Grocery Data Vector Store", SampleSection.Section8)]
     GroceryVectors = 804,
+
+    [SampleDetails("Heinens Shopping Memory", SampleSection.Section8)]
+    HeinensShoppingMemory = 805,
 
     [SampleDetails("Search and Use Vector Store", SampleSection.Section8)]
     SearchAndUseVectorStore = 802,
